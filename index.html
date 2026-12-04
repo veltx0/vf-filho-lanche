@@ -1279,9 +1279,22 @@ img{
 }
 
 .featured-grid{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:17px;
+  display:block;
+  overflow:hidden;
+  border-radius:26px;
+  position:relative;
+}
+
+.featured-track{
+  display:flex;
+  width:100%;
+  transition:transform 1.35s cubic-bezier(.22,.75,.25,1);
+  will-change:transform;
+}
+
+.featured-track .featured-card{
+  flex:0 0 100%;
+  width:100%;
 }
 
 .featured-card{
@@ -1433,7 +1446,7 @@ img{
 }
 
 @media(max-width:760px){
-  .featured-grid{grid-template-columns:1fr;}
+  .featured-grid{display:block;}
   .featured-card{min-height:205px;}
   .featured-image,.featured-image-wrap{min-height:205px;}
 }
@@ -1543,7 +1556,8 @@ img{
     <div class="featured-live">OFERTAS EM DESTAQUE</div>
   </div>
 
-  <div class="featured-grid">
+  <div class="featured-grid" id="featuredCarousel" aria-live="off">
+    <div class="featured-track" id="featuredTrack">
 
     <article class="featured-card">
       <div class="featured-image-wrap">
@@ -1575,6 +1589,7 @@ img{
       </div>
     </article>
 
+    </div>
   </div>
 </section>
 
@@ -3690,6 +3705,47 @@ renderProducts();
 renderCart();
 
 updateStoreStatus(false);
+
+/* Destaques: troca automática lenta, sem exigir clique do cliente. */
+(()=>{
+  const carousel = document.getElementById("featuredCarousel");
+  const track = document.getElementById("featuredTrack");
+  if(!carousel || !track) return;
+
+  const slides = Array.from(track.querySelectorAll(".featured-card"));
+  if(slides.length < 2) return;
+
+  let currentSlide = 0;
+  let autoplay = null;
+
+  const showSlide = (index)=>{
+    currentSlide = index % slides.length;
+    track.style.transform = `translateX(-${currentSlide * 100}%)`;
+  };
+
+  const startAutoplay = ()=>{
+    if(autoplay || document.hidden) return;
+    autoplay = window.setInterval(()=>showSlide(currentSlide + 1), 9000);
+  };
+
+  const stopAutoplay = ()=>{
+    if(autoplay){
+      window.clearInterval(autoplay);
+      autoplay = null;
+    }
+  };
+
+  document.addEventListener("visibilitychange",()=>{
+    if(document.hidden) stopAutoplay();
+    else startAutoplay();
+  });
+
+  carousel.addEventListener("mouseenter",stopAutoplay);
+  carousel.addEventListener("mouseleave",startAutoplay);
+  carousel.addEventListener("focusin",stopAutoplay);
+  carousel.addEventListener("focusout",startAutoplay);
+  startAutoplay();
+})();
 
 
 /*
