@@ -1166,6 +1166,294 @@ img{
     font-size:22px;
   }
 }
+
+
+/* ==========================================================
+   DESTAQUES E ACABAMENTO PROFISSIONAL
+========================================================== */
+:root{
+  --gold-glow:rgba(244,197,66,.28);
+}
+
+.header{
+  box-shadow:0 10px 35px rgba(0,0,0,.32);
+}
+
+.hero{
+  isolation:isolate;
+  background-size:cover;
+  animation:heroEntrance .8s ease both;
+}
+
+.hero::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:1;
+  pointer-events:none;
+  background:linear-gradient(115deg,transparent 35%,rgba(244,197,66,.07),transparent 70%);
+  transform:translateX(-100%);
+  animation:heroShine 7s ease-in-out infinite;
+}
+
+.hero-kicker{
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+}
+
+.hero-kicker::before{
+  content:"";
+  width:26px;
+  height:2px;
+  background:var(--gold);
+  box-shadow:0 0 12px var(--gold-glow);
+}
+
+.hero h1 span{
+  text-shadow:0 0 28px rgba(244,197,66,.15);
+}
+
+/* Promoções em destaque no início */
+.featured-promos{
+  width:min(1200px,calc(100% - 28px));
+  margin:28px auto 0;
+  position:relative;
+}
+
+.featured-topline{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:15px;
+  margin-bottom:16px;
+}
+
+.featured-eyebrow{
+  color:var(--gold);
+  font-size:10px;
+  font-weight:900;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  margin-bottom:7px;
+}
+
+.featured-title{
+  font-size:clamp(23px,4vw,32px);
+  line-height:1.05;
+  font-weight:900;
+}
+
+.featured-title span{color:var(--gold);}
+
+.featured-subtitle{
+  color:#929292;
+  font-size:11px;
+  line-height:1.6;
+  margin-top:7px;
+}
+
+.featured-live{
+  flex:none;
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  color:#f5df8a;
+  border:1px solid rgba(244,197,66,.25);
+  background:rgba(244,197,66,.07);
+  border-radius:999px;
+  padding:9px 12px;
+  font-size:9px;
+  font-weight:900;
+  letter-spacing:.8px;
+}
+
+.featured-live::before{
+  content:"";
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:var(--gold);
+  box-shadow:0 0 12px var(--gold);
+  animation:livePulse 1.7s infinite;
+}
+
+.featured-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:17px;
+}
+
+.featured-card{
+  min-width:0;
+  position:relative;
+  display:grid;
+  grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);
+  min-height:225px;
+  overflow:hidden;
+  isolation:isolate;
+  border:1px solid rgba(244,197,66,.25);
+  border-radius:25px;
+  background:linear-gradient(135deg,#1b1a15 0%,#101010 55%,#080808 100%);
+  box-shadow:0 18px 45px rgba(0,0,0,.36);
+  animation:cardFloat 5.5s ease-in-out infinite;
+  transition:transform .3s,border-color .3s,box-shadow .3s;
+}
+
+.featured-card:nth-child(2){animation-delay:-2.7s;}
+
+.featured-card::before{
+  content:"";
+  position:absolute;
+  width:220px;
+  height:220px;
+  border-radius:50%;
+  right:-75px;
+  top:-105px;
+  z-index:-1;
+  background:rgba(244,197,66,.11);
+  filter:blur(3px);
+}
+
+.featured-card:hover{
+  transform:translateY(-7px) scale(1.012);
+  border-color:rgba(244,197,66,.65);
+  box-shadow:0 25px 60px rgba(0,0,0,.5),0 0 30px rgba(244,197,66,.08);
+}
+
+.featured-image-wrap{
+  min-width:0;
+  min-height:100%;
+  overflow:hidden;
+  position:relative;
+}
+
+.featured-image-wrap::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(90deg,transparent 65%,#111 100%),linear-gradient(0deg,rgba(0,0,0,.25),transparent 55%);
+}
+
+.featured-image{
+  width:100%;
+  height:100%;
+  min-height:225px;
+  object-fit:cover;
+  display:block;
+  transition:transform .65s cubic-bezier(.2,.7,.2,1);
+}
+
+.featured-card:hover .featured-image{transform:scale(1.09);}
+
+.featured-info{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:flex-start;
+  padding:20px 19px 20px 5px;
+  min-width:0;
+}
+
+.featured-label{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:6px 9px;
+  margin-bottom:10px;
+  border-radius:7px;
+  background:linear-gradient(135deg,var(--gold),#d8a900);
+  color:#111;
+  font-size:8px;
+  font-weight:900;
+  letter-spacing:.7px;
+  text-transform:uppercase;
+}
+
+.featured-name{
+  font-size:clamp(15px,2vw,20px);
+  font-weight:900;
+  line-height:1.15;
+  overflow-wrap:anywhere;
+}
+
+.featured-description{
+  color:#a6a6a6;
+  font-size:9px;
+  line-height:1.55;
+  margin-top:8px;
+}
+
+.featured-bottom{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:10px;
+  width:100%;
+  margin-top:14px;
+}
+
+.featured-price{
+  color:var(--gold);
+  font-size:20px;
+  font-weight:900;
+  white-space:nowrap;
+  text-shadow:0 0 18px rgba(244,197,66,.15);
+}
+
+.featured-add{
+  border:0;
+  border-radius:10px;
+  padding:10px 12px;
+  color:#111;
+  background:linear-gradient(135deg,#ffe994,#f4c542 55%,#d8a900);
+  font-size:9px;
+  font-weight:900;
+  letter-spacing:.4px;
+  box-shadow:0 7px 18px rgba(244,197,66,.13);
+  transition:transform .2s,box-shadow .2s;
+}
+
+.featured-add:hover{
+  transform:translateY(-2px);
+  box-shadow:0 10px 25px rgba(244,197,66,.25);
+}
+
+.featured-add:disabled{opacity:.45;filter:grayscale(1);cursor:not-allowed;}
+
+/* Animações suaves e acessíveis */
+@keyframes cardFloat{0%,100%{translate:0 0;}50%{translate:0 -5px;}}
+@keyframes livePulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.45;transform:scale(.72);}}
+@keyframes heroEntrance{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:translateY(0);}}
+@keyframes heroShine{0%,65%{transform:translateX(-100%);}85%,100%{transform:translateX(100%);}}
+
+.product-card,.store-status,.search-box,.category-btn,.icon-btn,.drawer,.modal{
+  transition-timing-function:cubic-bezier(.2,.7,.2,1);
+}
+
+@media(max-width:760px){
+  .featured-grid{grid-template-columns:1fr;}
+  .featured-card{min-height:205px;}
+  .featured-image,.featured-image-wrap{min-height:205px;}
+}
+
+@media(max-width:430px){
+  .featured-topline{align-items:flex-start;}
+  .featured-live{font-size:8px;padding:8px 9px;}
+  .featured-card{grid-template-columns: minmax(0,.9fr) minmax(0,1fr);min-height:190px;border-radius:20px;}
+  .featured-image,.featured-image-wrap{min-height:190px;}
+  .featured-info{padding:14px 12px 14px 0;}
+  .featured-name{font-size:15px;}
+  .featured-description{font-size:8px;}
+  .featured-price{font-size:17px;}
+  .featured-add{padding:9px 10px;font-size:8px;}
+}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;}
+}
+
 </style>
 </head>
 
@@ -1242,6 +1530,52 @@ img{
 
   </div>
 
+</section>
+
+<section class="featured-promos" aria-label="Promoções em destaque">
+
+  <div class="featured-topline">
+    <div>
+      <div class="featured-eyebrow">Escolhas especiais da casa</div>
+      <h2 class="featured-title">Destaques <span>da semana</span></h2>
+      <p class="featured-subtitle">Confira nossas promoções e escolha seu próximo lanche favorito.</p>
+    </div>
+    <div class="featured-live">OFERTAS EM DESTAQUE</div>
+  </div>
+
+  <div class="featured-grid">
+
+    <article class="featured-card">
+      <div class="featured-image-wrap">
+        <img class="featured-image" src="duplo_cheedar-guaravita.jpeg" alt="Duplo Cheddar com Guaravita" loading="lazy" onerror="this.style.opacity='.25'">
+      </div>
+      <div class="featured-info">
+        <div class="featured-label">🔥 Promoção</div>
+        <h3 class="featured-name">Duplo Cheddar + Guaravita</h3>
+        <p class="featured-description">Duas carnes, cheddar derretido, cebola caramelizada, barbecue e Guaravita.</p>
+        <div class="featured-bottom">
+          <div class="featured-price">R$ 18,99</div>
+          <button class="featured-add" onclick="addToCart('promo-cheddar-guaravita')">ADICIONAR +</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="featured-card">
+      <div class="featured-image-wrap">
+        <img class="featured-image" src="trio-duplo-cheedar.jpeg" alt="Trio Duplo Cheddar" loading="lazy" onerror="this.style.opacity='.25'">
+      </div>
+      <div class="featured-info">
+        <div class="featured-label">⭐ Destaque especial</div>
+        <h3 class="featured-name">Trio Duplo Cheddar</h3>
+        <p class="featured-description">Pão macio, duas carnes, cheddar, cebola caramelizada e molho barbecue.</p>
+        <div class="featured-bottom">
+          <div class="featured-price">R$ 56,00</div>
+          <button class="featured-add" onclick="addToCart('promo-trio-duplo-cheddar')">ADICIONAR +</button>
+        </div>
+      </div>
+    </article>
+
+  </div>
 </section>
 
 <section class="search-wrap">
@@ -1768,12 +2102,21 @@ const products = [
   },
 
   {
-    id:"promo-cheddar-coca",
+    id:"promo-cheddar-guaravita",
     category:"Promoções",
-    name:"Duplo Cheddar + Coca-Cola",
+    name:"Duplo Cheddar + Guaravita",
     price:18.99,
-    image:"Duplo cheddar + coca.png",
-    description:"Duplo Cheddar com duas carnes, cheddar, cebola caramelizada e barbecue + Coca-Cola lata."
+    image:"duplo_cheedar-guaravita.jpeg",
+    description:"Pão macio, 2 carnes bovinas suculentas, queijo cheddar derretido e cebola caramelizada, finalizado com aquele delicioso molho Barbecue. Uma combinação irresistível de sabores!"
+  },
+
+  {
+    id:"promo-trio-duplo-cheddar",
+    category:"Promoções",
+    name:"Trio Duplo Cheddar",
+    price:56.00,
+    image:"trio-duplo-cheedar.jpeg",
+    description:"Pão macio, 2 carnes bovinas suculentas, queijo cheddar derretido e cebola caramelizada, finalizado com aquele delicioso molho Barbecue. Uma combinação irresistível de sabores!"
   },
 
 
